@@ -26,6 +26,6 @@ jobs:
     - uses: jonathandung/check-empty@bb4356d5a2fdd44a34268c7c33c5348bbc6fda80
       with:
         filenames: mvlogics/py.typed
-    - uses: DavidAnson/markdownlint-cli2-action@696eb3f2509270d7b882d2aa68347bc676e7af34
+    - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7
     - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1
     timeout-minutes: 2
