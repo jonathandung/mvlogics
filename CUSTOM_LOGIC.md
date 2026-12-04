@@ -5,7 +5,7 @@ logic type, you are encouraged to open an issue using the logic request template
 acknowledge your contributions, your name will be included in the docstring of the new
 class; you can opt out if you want.
 
-However, if you do not want to do so for any reason, follow the template below closely:
+However, if you do not want to do so for any reason, follow the template below:
 
 ```py
 from fractions import Fraction
@@ -41,6 +41,7 @@ class MyLogic(metaclass=_FastEnumLogicMeta):
     # below are optional
     def normalized(self):  # return a `fractions.Fraction`
         return Fraction((3, 1, 0.5)[self.value])
+
     @classmethod
     def from_normalized(cls, val, /):
         # val is an instance of `fractions.Fraction` taking its value between 0 and 1
@@ -70,14 +71,7 @@ class MyLogic(LogicBase[int]):
 ```
 
 For help in typing or implementing the logic, let us know in the discussions page; we
-will be happy to help. You may also read the source code of this library to get an idea
-of what's going on, though it may be a bit hard to follow.
+will be happy to help.
 
-Note:
-
-- The private API of this library may change between patch versions, so be sure to keep
-  yourself updated.
-- The convention of this project is to include docstrings in .pyi files only, and you
-  are encouraged to do so too.
-- This is considered bad practice, and we are not responsible for unexpected behaviour
-  in the resultant class if your implementation can be proved to be faulty.
+Note that the private API of this library may change between patch versions, so be sure
+to keep yourself updated.
