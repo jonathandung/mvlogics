@@ -55,21 +55,21 @@ class _SlowEnumLogicMeta(_AllLogicMeta):
             if (x := self.__values[v := self.value_from_name(name)]) is self._NOT_GENERATED: self.__values[v] = x = object.__new__(self.typ); self.__cache[x], self.__cache2[x] = v, name
             return x
         def member_values(self): yield from self.__values
-        def __set_name__(self, owner, name, /):
-            if name != 'members': raise AttributeError(f"MemberContainer must be assigned to an attribute named 'members', not {name!r}")
-            self.typ = owner
+        def __set_name__(self, o, n, /):
+            if n != 'members': raise AttributeError(f"MemberContainer must be assigned to an attribute named 'members', not {n!r}")
+            self.typ = o
         @_repr_cache
         def __repr__(self): return f'({", ".join(str(self.generate(i)) for i in self.__values)})'
         def __iter__(self): yield from map(self.generate, self.__values)
-    def __getattr__(cls, name, /):
-        if name in cls.members.names: super().__setattr__(name, r := cls(name)); return r
-        raise AttributeError(f'class {cls.__name__} has no attribute {name!r}')
-    def __setattr__(cls, name, value, /):
-        if name in cls.members.names: raise TypeError(f'attribute {name!r} is read-only')
-        super().__setattr__(name, value)
-    def __new__(cls, name, bases, namespace, /, **k):
-        if FORBIDDEN.intersection(namespace): raise TypeError('attempted to override forbidden attributes')
-        c = cls.MemberContainer(namespace['members']); return super().__new__(cls, name, bases, {'__repr__': _repr_cache(lambda self: f'{type(self).__name__}.{self.name}'), 'value': property(c._MemberContainer__cache.__getitem__), 'name': property(c._MemberContainer__cache2.__getitem__), '__neg__': namespace['__invert__']}|namespace|{'members': c, '__new__': lambda cls, v, /: c.from_name(v) if isinstance(v, str) else c.generate(v)}, **k) # ruff:ignore[unused-lambda-argument]
+    def __getattr__(cls, n, /):
+        if n in cls.members.names: super().__setattr__(n, r := cls(n)); return r
+        raise AttributeError(f'class {cls.__name__} has no attribute {n!r}')
+    def __setattr__(cls, n, v, /):
+        if n in cls.members.names: raise TypeError(f'attribute {n!r} is read-only')
+        super().__setattr__(n, v)
+    def __new__(cls, n, b, a, /, **k):
+        if FORBIDDEN.intersection(a): raise TypeError('attempted to override forbidden attributes')
+        c = cls.MemberContainer(a['members']); return super().__new__(cls, n, b, {'__repr__': _repr_cache(lambda self: f'{type(self).__name__}.{self.name}'), 'value': property(c._MemberContainer__cache.__getitem__), 'name': property(c._MemberContainer__cache2.__getitem__), '__neg__': a['__invert__']}|a|{'members': c, '__new__': lambda cls, v, /: c.from_name(v) if isinstance(v, str) else c.generate(v)}, **k) # ruff:ignore[unused-lambda-argument]
 class _FastEnumLogicMeta(_SlowEnumLogicMeta):
     class MemberContainer(_SlowEnumLogicMeta.MemberContainer):
         @_repr_cache

@@ -29,6 +29,9 @@ FAKE_PROTOCOLS_TUPLE: Final[tuple[str, ...]]
 ''':const:`FAKE_PROTOCOLS` as a tuple with a canonical ordering.'''
 ALL_LOGICS_TUPLE: Final[tuple[str, ...]]
 ''':const:`ALL_LOGICS` as a tuple with a canonical ordering.'''
+@overload
+def convert[L: MemberlessLogicBase[Any]](cls: type[L], member: MemberlessLogicBase[Any], /) -> L: ...
+@overload
 def convert[L: MemberlessLogicBase[Any]](member: MemberlessLogicBase[Any], cls: type[L]) -> L: '''Convert a logic member ``member`` to a member of another logic class ``cls``.'''
 def is_logic(typ: type) -> TypeGuard[type[MemberlessLogicBase[Any]]]: '''Return whether ``typ`` is a logic class.'''
 def is_logic_member(obj: object) -> TypeGuard[MemberlessLogicBase[Any]]: '''Return whether ``obj`` is a logic member.'''
