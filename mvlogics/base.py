@@ -5,7 +5,7 @@ from fractions import Fraction
 from weakref import WeakKeyDictionary
 def _weak_cache(name=None):
     def dec(f):
-        def g(self, _=WeakKeyDictionary()): # ruff: ignore[mutable-argument-default]
+        def g(self, _=WeakKeyDictionary()): # ruff: ignore[mutable-parameter-default]
             if (r := _.get(self, s := _SlowEnumLogicMeta.MemberContainer._NOT_GENERATED)) is s: _[self] = r = f(self)
             return r
         g.__name__ = name or f.__name__; return g
@@ -28,9 +28,9 @@ class _AllLogicMeta(type):
 class _InfLogicMetaBase(_AllLogicMeta):
     __defaults = _AllLogicMeta._AllLogicMeta__defaults|{'members': {}, '__repr__': _repr_cache(lambda self: f'{type(self).__name__}({self.value})')}
     @property
-    def T(cls): return cls.from_normalized(Fraction(1)) # ruff: ignore[invalid-function-name]
+    def T(cls): return cls.from_normalized(Fraction(1)) # ruff: ignore[non-lowercase-function-name]
     @property
-    def F(cls): return cls.from_normalized(Fraction()) # ruff: ignore[invalid-function-name]
+    def F(cls): return cls.from_normalized(Fraction()) # ruff: ignore[non-lowercase-function-name]
     verum, falsum = T, F
 class _DecimalLogicMeta(_InfLogicMetaBase):
     _ = WeakKeyDictionary()
@@ -69,7 +69,7 @@ class _SlowEnumLogicMeta(_AllLogicMeta):
         super().__setattr__(n, v)
     def __new__(cls, n, b, a, /, **k):
         if FORBIDDEN.intersection(a): raise TypeError('attempted to override forbidden attributes')
-        c = cls.MemberContainer(a['members']); return super().__new__(cls, n, b, {'__repr__': _repr_cache(lambda self: f'{type(self).__name__}.{self.name}'), 'value': property(c._MemberContainer__cache.__getitem__), 'name': property(c._MemberContainer__cache2.__getitem__), '__neg__': a['__invert__']}|a|{'members': c, '__new__': lambda cls, v, /: c.from_name(v) if isinstance(v, str) else c.generate(v)}, **k) # ruff:ignore[unused-lambda-argument]
+        c = cls.MemberContainer(a['members']); return super().__new__(cls, n, b, {'__repr__': _repr_cache(lambda self: f'{type(self).__name__}.{self.name}'), 'value': property(c._MemberContainer__cache.__getitem__), 'name': property(c._MemberContainer__cache2.__getitem__), '__neg__': a['__invert__']}|a|{'members': c, '__new__': lambda cls, v, /: c.from_name(v) if isinstance(v, str) else c.generate(v)}, **k) # ruff:ignore[unused-lambda-parameter]
 class _FastEnumLogicMeta(_SlowEnumLogicMeta):
     class MemberContainer(_SlowEnumLogicMeta.MemberContainer):
         @_repr_cache
@@ -92,7 +92,7 @@ class _FakeProtocolMeta(type):
                 def __init_subclass__(cls, /, **_): raise TypeError('cannot subclass MemberContainer')
             cls.MemberContainer = MemberContainer; return MemberContainer
         if name in ALL_METHODS:
-            if (r := (c := cls._meth_cache).get(name)) is None: exec('@property\n'*(name == 'value')+f'def {name}(*_): raise NotImplementedError("method {name!r} of protocol {cls.__name__!r} is abstract")', None, c); r = c[name] # ruff:ignore[exec-builtin]
+            if (r := (c := cls._meth_cache).get(name)) is None: exec('@property\n'*(name == 'value')+f'def {name}(*_): raise NotImplementedError("method {name!r} of protocol {cls.__name__!r} is abstract")', None, c); r = c[name] # ruff:ignore[exec]
             return r
         raise AttributeError(f'class {cls.__name__!r} has no attribute {name!r}')
     def __init_subclass__(cls, /, **_): raise TypeError('cannot subclass _FakeProtocolMeta')

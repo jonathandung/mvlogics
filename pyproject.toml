@@ -31,7 +31,7 @@ required-version = ">=0.17.6"
 target-version = "py312"
 
 [tool.ruff.lint]
-ignore = ["D", "ambiguous-variable-name", "blank-line-between-methods", "blank-lines-after-function-or-class", "blank-lines-before-nested-definition", "blank-lines-top-level", "docstring-in-stub", "f-string-in-exception", "implicit-namespace-package", "invalid-class-name", "line-too-long", "missing-whitespace-around-arithmetic-operator", "missing-whitespace-around-bitwise-or-shift-operator", "missing-whitespace-around-parameter-equals", "multiple-statements-on-one-line-colon", "multiple-statements-on-one-line-semicolon", "mutable-class-default", "non-empty-init-module", "non-lowercase-variable-in-function", "private-member-access", "raise-vanilla-args", "raw-string-in-exception", "too-few-spaces-before-inline-comment", "unsorted-imports"]
+ignore = ["D", "ambiguous-variable-name", "missing-blank-line-before-method", "missing-blank-lines-after-top-level-definition", "missing-blank-line-before-nested-definition", "missing-blank-lines-before-top-level-definition", "docstring-in-stub", "f-string-in-exception", "implicit-namespace-package", "non-camel-case-class-name", "line-too-long", "missing-whitespace-around-arithmetic-operator", "missing-whitespace-around-bitwise-or-shift-operator", "missing-whitespace-around-parameter-equals", "multiple-statements-on-one-line-colon", "multiple-statements-on-one-line-semicolon", "mutable-class-default", "non-empty-init-module", "non-lowercase-variable-in-function", "private-member-access", "raise-exception-with-message", "string-literal-in-exception", "too-few-spaces-before-inline-comment", "unsorted-imports"]
 select = ["ALL"]
 preview = true
 typing-extensions = false

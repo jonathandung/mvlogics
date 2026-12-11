@@ -19,15 +19,15 @@ hooks = [{id = "betterleaks"}]
 
 [[repos]]
 repo = "https://github.com/sphinx-contrib/sphinx-lint"
-rev = "v1.0.2"
+rev = "v1.1.0"
 hooks = [{id = "sphinx-lint"}]
 
 [[repos]]
 repo = "https://github.com/jonathandung/check-empty"
-rev = "v4.1.3"
+rev = "v4.2.0"
 hooks = [{id = "check-empty", files = '^mvlogics/py\.typed$'}]
 
 [[repos]]
 repo = "https://github.com/astral-sh/ruff-pre-commit"
-rev = "v0.17.6"
+rev = "v0.17.7"
 hooks = [{id = "ruff-check", args = ["--fix"]}]
