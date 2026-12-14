@@ -28,4 +28,4 @@ jobs:
         filenames: mvlogics/py.typed
     - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7
     - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1
-    timeout-minutes: 2
+    timeout-minutes: 1
