@@ -1,5 +1,5 @@
 [build-system]
-requires = ["uv_build>=0.13.15"]
+requires = ["uv_build>=0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
@@ -20,14 +20,14 @@ classifiers = ["Programming Language :: Python :: 3", "Programming Language :: P
 
 [project.urls]
 Homepage = "https://github.com/jonathandung/mvlogics"
-Documentation = "https://mvlogics.readthedocs.io/en/stable/api/index.html"
+Documentation = "https://mvlogics.readthedocs.io"
 Repository = "https://github.com/jonathandung/mvlogics.git"
 Issues = "https://github.com/jonathandung/mvlogics/issues"
 Download = "https://pypi.org/project/mvlogics/#files"
-"Release Notes" = "https://github.com/jonathandung/mvlogics/releases"
+"Release Notes" = "https://github.com/jonathandung/mvlogics/releases/1.0.7"
 
 [tool.ruff]
-required-version = ">=0.17.7"
+required-version = ">=0.17.8"
 target-version = "py312"
 
 [tool.ruff.lint]
@@ -74,7 +74,7 @@ exclude = ["mvlogics/__init__.py"]
 
 [tool.uv]
 preview = true
-required-version = ">=0.13.15"
+required-version = ">=0.14.0"
 
 [tool.uv.build-backend]
 module-name = "mvlogics"
