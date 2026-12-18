@@ -23,7 +23,7 @@ more.
 
 ## Version
 
-This is mvlogics v1.0.7.
+This is mvlogics v1.0.8.
 
 ## Resources
 
