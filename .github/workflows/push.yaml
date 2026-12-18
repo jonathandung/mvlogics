@@ -5,10 +5,8 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-permissions:
-  contents: read
 jobs:
-  build:
+  primary:
     permissions:
       security-events: write
     runs-on: ubuntu-latest
