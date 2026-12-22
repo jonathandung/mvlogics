@@ -13,7 +13,6 @@ extensions = [
     'sphinx.ext.intersphinx',
     'myst_parser',
 ]
-default_role = 'py:obj'
 html_theme = 'furo'
 html_theme_options = {
     'top_of_page_buttons': ['view', 'edit'],

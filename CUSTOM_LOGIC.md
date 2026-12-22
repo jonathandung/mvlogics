@@ -28,7 +28,7 @@ class MyLogic(metaclass=_FastEnumLogicMeta):
     def __bool__(self):
         return self.value == 2
 
-    # the three operators below are required
+    # the three operators (and, or, not) below are required
     def __and__(self, other, /):
         return (self.value, other.value) == (1, 2)
 
