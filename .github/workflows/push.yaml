@@ -21,7 +21,7 @@ jobs:
     - run: uvx ruff check --output-format github
     - run: uvx ty check --output-format github
     - run: uv audit
-    - uses: jonathandung/check-empty@be70a1ed55c8ef3657eaebbe2f09f71684d80f52
+    - uses: jonathandung/check-empty@63a47cc7534e7c454b56dc9c842b1114056a4dfd
       with:
         filenames: mvlogics/py.typed
     - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7
